@@ -722,24 +722,25 @@ const scrollObserver = new MutationObserver(actualizarScrollVista);
 });
 actualizarScrollVista();
 
-// Compartir sesión y vehículo activo con gestos.html
-const linkGestos = document.querySelector('a[href="gestos.html"]');
-if (linkGestos) {
-    linkGestos.addEventListener('click', () => {
-        const token = getToken();
-        const user = getUser();
+// Compartir sesión y vehículo activo con gestos.html y giroscopio.html
+document
+    .querySelectorAll('a[href="gestos.html"], a[href="giroscopio.html"]')
+    .forEach((link) => {
+        link.addEventListener('click', () => {
+            const token = getToken();
+            const user = getUser();
 
-        if (token && user) {
-            sessionStorage.setItem(
-                'excavadora_shared_session',
-                JSON.stringify({
-                    token,
-                    user,
-                    vehicleId: activeVehicleId,
-                })
-            );
-        } else {
-            sessionStorage.removeItem('excavadora_shared_session');
-        }
+            if (token && user) {
+                sessionStorage.setItem(
+                    'excavadora_shared_session',
+                    JSON.stringify({
+                        token,
+                        user,
+                        vehicleId: activeVehicleId,
+                    })
+                );
+            } else {
+                sessionStorage.removeItem('excavadora_shared_session');
+            }
+        });
     });
-}

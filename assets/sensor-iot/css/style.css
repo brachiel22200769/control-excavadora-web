@@ -1,0 +1,134 @@
+:root {
+  --bg-dark: #0e131b;
+  --bg-panel: #161d29;
+  --accent: #f5b700;
+}
+
+body {
+  background-color: var(--bg-dark) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.bg-panel {
+  background-color: var(--bg-panel) !important;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+}
+
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.led-ok { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+.led-warn { background: #f1c40f; box-shadow: 0 0 8px #f1c40f; }
+.led-err { background: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
+.led-off { background: #6c757d; }
+
+/* Visualización 3D del teléfono */
+.phone-stage {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 750px;
+  background: radial-gradient(circle at center, rgba(245, 183, 0, 0.08), rgba(0, 0, 0, 0.45));
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.phone-model {
+  width: 130px;
+  height: 195px;
+  border-radius: 18px;
+  border: 3px solid var(--accent);
+  background: linear-gradient(160deg, #1f293a, #0c1017);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  transition: transform 0.06s linear;
+  transform-style: preserve-3d;
+}
+
+.phone-notch {
+  width: 42px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  margin-bottom: 8px;
+}
+
+.phone-screen {
+  flex: 1;
+  width: 100%;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+}
+
+.axis-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.axis-x { color: #ff6b6b; }
+.axis-y { color: #4ecdc4; }
+.axis-z { color: #f5b700; }
+
+/* Botón táctil Dead-Man's Switch */
+.hold-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  min-height: 58px;
+}
+
+.hold-btn.active-hold {
+  box-shadow: 0 0 18px rgba(46, 204, 113, 0.55);
+}
+
+.metric-box {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.event-console {
+  height: 240px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  background: #0a0d12;
+  border-radius: 6px;
+  padding: 0.4rem;
+}
+
+.log-item {
+  padding: 0.15rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  word-break: break-word;
+}
+.log-info { color: #cbd5e1; }
+.log-ok { color: #2ecc71; }
+.log-warn { color: #f1c40f; }
+.log-err { color: #ff6b6b; }
+.log-ws { color: #38bdf8; }
