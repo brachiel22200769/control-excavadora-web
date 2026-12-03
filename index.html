@@ -38,7 +38,8 @@
             </div>
 
             <span id="headerUserPill" class="user-pill" style="display:none;"></span>
-            <button type="button" id="btnLogout" class="btn btn-sm btn-outline-danger fw-bold" style="display:none;">Salir</button>
+            <button type="button" id="btnLogout" class="btn btn-sm btn-outline-danger fw-bold"
+                style="display:none;">Salir</button>
         </div>
     </header>
 
@@ -53,10 +54,12 @@
                     <div class="iot-card p-4">
                         <ul class="nav nav-pills nav-fill mb-3" role="tablist">
                             <li class="nav-item">
-                                <button class="nav-link active fw-bold" data-bs-toggle="pill" data-bs-target="#paneLogin" type="button">Iniciar Sesión</button>
+                                <button class="nav-link active fw-bold" data-bs-toggle="pill"
+                                    data-bs-target="#paneLogin" type="button">Iniciar Sesión</button>
                             </li>
                             <li class="nav-item">
-                                <button class="nav-link fw-bold text-warning" data-bs-toggle="pill" data-bs-target="#paneRegister" type="button">Registrarse</button>
+                                <button class="nav-link fw-bold text-warning" data-bs-toggle="pill"
+                                    data-bs-target="#paneRegister" type="button">Registrarse</button>
                             </li>
                         </ul>
 
@@ -66,22 +69,28 @@
                                 <form id="formLogin">
                                     <div class="mb-3">
                                         <label for="loginUsername" class="form-label small fw-bold">Usuario</label>
-                                        <input type="text" id="loginUsername" class="form-control" placeholder="Ej. brach o admin" required autocomplete="username">
+                                        <input type="text" id="loginUsername" class="form-control"
+                                            placeholder="Ej. brach o admin" required autocomplete="username">
                                     </div>
                                     <div class="mb-3">
                                         <label for="loginPassword" class="form-label small fw-bold">Contraseña</label>
-                                        <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                                        <input type="password" id="loginPassword" class="form-control"
+                                            placeholder="••••••••" required autocomplete="current-password">
                                     </div>
-                                    <div id="authError" class="alert alert-danger py-2 small" style="display:none;"></div>
+                                    <div id="authError" class="alert alert-danger py-2 small" style="display:none;">
+                                    </div>
                                     <div class="d-grid gap-2">
-                                        <button type="submit" class="btn btn-warning fw-bold text-dark">Entrar a la Plataforma</button>
+                                        <button type="submit" class="btn btn-warning fw-bold text-dark">Entrar a la
+                                            Plataforma</button>
                                     </div>
                                 </form>
 
                                 <hr class="border-secondary my-3">
                                 <div class="text-center">
-                                    <p class="small text-secondary mb-2">¿Solo quieres probar una excavadora de exhibición?</p>
-                                    <button type="button" id="btnModoInvitado" class="btn btn-outline-warning w-100 fw-bold">
+                                    <p class="small text-secondary mb-2">¿Solo quieres probar una excavadora de
+                                        exhibición?</p>
+                                    <button type="button" id="btnModoInvitado"
+                                        class="btn btn-outline-warning w-100 fw-bold">
                                         ⏱️ Modo Invitado (Prueba 5 min)
                                     </button>
                                 </div>
@@ -95,21 +104,30 @@
                                         <input type="text" id="regNombre" class="form-control form-control-sm" required>
                                     </div>
                                     <div class="mb-2">
-                                        <label for="regCorreo" class="form-label small fw-bold">Correo electrónico</label>
-                                        <input type="email" id="regCorreo" class="form-control form-control-sm" required>
+                                        <label for="regCorreo" class="form-label small fw-bold">Correo
+                                            electrónico</label>
+                                        <input type="email" id="regCorreo" class="form-control form-control-sm"
+                                            required>
                                     </div>
                                     <div class="mb-2">
-                                        <label for="regUsername" class="form-label small fw-bold">Nombre de usuario</label>
-                                        <input type="text" id="regUsername" class="form-control form-control-sm" required>
+                                        <label for="regUsername" class="form-label small fw-bold">Nombre de
+                                            usuario</label>
+                                        <input type="text" id="regUsername" class="form-control form-control-sm"
+                                            required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="regPassword" class="form-label small fw-bold">Contraseña (mín. 6 caracteres)</label>
-                                        <input type="password" id="regPassword" class="form-control form-control-sm" minlength="6" required>
+                                        <label for="regPassword" class="form-label small fw-bold">Contraseña (mín. 6
+                                            caracteres)</label>
+                                        <input type="password" id="regPassword" class="form-control form-control-sm"
+                                            minlength="6" required>
                                     </div>
-                                    <div id="registerError" class="alert alert-danger py-2 small" style="display:none;"></div>
-                                    <div id="registerSuccess" class="alert alert-success py-2 small" style="display:none;"></div>
+                                    <div id="registerError" class="alert alert-danger py-2 small" style="display:none;">
+                                    </div>
+                                    <div id="registerSuccess" class="alert alert-success py-2 small"
+                                        style="display:none;"></div>
                                     <div class="d-grid">
-                                        <button type="submit" class="btn btn-success fw-bold">Crear Cuenta de Cliente</button>
+                                        <button type="submit" class="btn btn-success fw-bold">Crear Cuenta de
+                                            Cliente</button>
                                     </div>
                                 </form>
                             </div>
@@ -121,7 +139,8 @@
                 <div class="col-lg-7">
                     <div class="iot-card p-4">
                         <h5 class="text-warning fw-bold mb-1">🚜 Catálogo de Vehículos IoT</h5>
-                        <p class="small text-secondary mb-3">Modelos disponibles con control en tiempo real sobre AWS y ESP8266.</p>
+                        <p class="small text-secondary mb-3">Modelos disponibles con control en tiempo real sobre AWS y
+                            ESP8266.</p>
                         <div id="publicCatalogoGrid" class="row g-3">
                             <div class="small text-secondary">Cargando catálogo...</div>
                         </div>
@@ -137,16 +156,22 @@
             <div class="container-fluid" style="max-width: 1280px;">
 
                 <!-- Banner exclusivo de Invitado con cronómetro -->
-                <div id="guestBanner" class="guest-banner justify-content-between align-items-center flex-wrap gap-2 mb-3" style="display:none;">
-                    <div>⏱️ MODO INVITADO (EXHIBICIÓN) · Tiempo restante: <span id="guestCountdown" class="fs-5 ms-1">05:00</span></div>
+                <div id="guestBanner"
+                    class="guest-banner justify-content-between align-items-center flex-wrap gap-2 mb-3"
+                    style="display:none;">
+                    <div>⏱️ MODO INVITADO (EXHIBICIÓN) · Tiempo restante: <span id="guestCountdown"
+                            class="fs-5 ms-1">05:00</span></div>
                     <button type="button" id="btnEndGuest" class="btn btn-sm btn-dark fw-bold">Finalizar Prueba</button>
                 </div>
 
                 <!-- Selector de vehículo (para usuarios con 1 o más unidades) -->
-                <div id="vehicleSelectorWrap" class="iot-card p-3 mb-3 flex-wrap justify-content-between align-items-center gap-2" style="display:none;">
+                <div id="vehicleSelectorWrap"
+                    class="iot-card p-3 mb-3 flex-wrap justify-content-between align-items-center gap-2"
+                    style="display:none;">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <label for="userVehicleSelect" class="fw-bold text-warning mb-0">🚜 Mi Vehículo Activo:</label>
-                        <select id="userVehicleSelect" class="form-select form-select-sm" style="width:auto; min-width:260px;"></select>
+                        <select id="userVehicleSelect" class="form-select form-select-sm"
+                            style="width:auto; min-width:260px;"></select>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <span id="activeVehicleBadge" class="badge bg-dark border border-warning text-warning"></span>
@@ -154,21 +179,33 @@
                     </div>
                 </div>
 
-                <!-- Navegación 3 vistas de Usuario (o Control/Historial/Catálogo para Invitado) -->
+                <!-- Navegación de vistas de Usuario (o Invitado) + Módulos -->
                 <div class="d-flex justify-content-center flex-wrap mb-4">
-                    <button type="button" class="tab-btn active" id="tab-control" style="border-radius: 8px 0 0 8px;">🎮 Control y Demos</button>
-                    <button type="button" class="tab-btn inactive" id="tab-historial">📜 Historial en Vivo</button>
-                    <button type="button" class="tab-btn inactive" id="tab-mis-demos" style="border-radius: 0 8px 8px 0;">🎬 Mis Demos</button>
-                    <button type="button" class="tab-btn inactive" id="tab-catalogo-inv" style="display:none; border-radius: 0 8px 8px 0;">📋 Catálogo</button>
+                    <button type="button" class="tab-btn active" id="tab-control" style="border-radius: 8px 0 0 8px;">🎮
+                        Control y Demos</button>
+                    <button type="button" class="tab-btn inactive" id="tab-historial" style="border-radius: 0;">📜
+                        Historial en Vivo</button>
+                    <button type="button" class="tab-btn inactive" id="tab-mis-demos" style="border-radius: 0;">🎬 Mis
+                        Demos</button>
+                    <button type="button" class="tab-btn inactive" id="tab-catalogo-inv"
+                        style="display:none; border-radius: 0;">📋 Catálogo</button>
+                    <a href="gestos.html" class="tab-btn inactive text-decoration-none" style="border-radius: 0;">✋
+                        Control por Gestos</a>
+                    <a href="#" id="tab-giroscopio" class="tab-btn inactive text-decoration-none"
+                        style="border-radius: 0 8px 8px 0;" title="Próximamente" onclick="event.preventDefault();">📱
+                        Giroscopio</a>
                 </div>
 
-                <div id="noVehiclesAlert" class="alert alert-warning text-center mx-auto" style="display:none; max-width:600px;">
-                    Aún no tienes ningún vehículo IoT asignado a tu cuenta. Solicita al administrador la asignación de tu unidad.
+                <div id="noVehiclesAlert" class="alert alert-warning text-center mx-auto"
+                    style="display:none; max-width:600px;">
+                    Aún no tienes ningún vehículo IoT asignado a tu cuenta. Solicita al administrador la asignación de
+                    tu unidad.
                 </div>
 
                 <!-- VISTA 1: CONTROL Y DEMOS -->
                 <div id="view-control" style="display: block;">
-                    <div id="userControlContent" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div id="userControlContent"
+                        style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
                         <aside class="sidebar" style="width: auto;">
                             <div class="panel">
                                 <h3>CATÁLOGO DE DEMOS</h3>
@@ -178,7 +215,8 @@
                                     </select>
                                     <div class="demo-controls">
                                         <button type="button" class="btn btn-play" id="btn-run-demo">▶ EJECUTAR</button>
-                                        <button type="button" class="btn btn-clear" id="btn-cancel-demo">⏹ CANCELAR</button>
+                                        <button type="button" class="btn btn-clear" id="btn-cancel-demo">⏹
+                                            CANCELAR</button>
                                     </div>
                                 </div>
                             </div>
@@ -237,11 +275,13 @@
                 </div>
 
                 <!-- VISTA 2: HISTORIAL EN VIVO (Máx 10 registros persistidos en RDS) -->
-                <div id="view-historial" style="display: none; justify-content: center; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+                <div id="view-historial"
+                    style="display: none; justify-content: center; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
                     <div class="iot-card p-3 flex-grow-1" style="max-width: 720px; width: 100%;">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="text-warning fw-bold mb-0">📜 Últimos 10 Movimientos (RDS)</h5>
-                            <button type="button" id="btnRefreshHistory" class="btn btn-sm btn-outline-warning">🔄 Actualizar</button>
+                            <button type="button" id="btnRefreshHistory" class="btn btn-sm btn-outline-warning">🔄
+                                Actualizar</button>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-sm table-iot align-middle">
@@ -254,7 +294,10 @@
                                     </tr>
                                 </thead>
                                 <tbody id="historyTableBody">
-                                    <tr><td colspan="4" class="text-center text-secondary py-3">Cargando historial...</td></tr>
+                                    <tr>
+                                        <td colspan="4" class="text-center text-secondary py-3">Cargando historial...
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -271,7 +314,8 @@
                 </div>
 
                 <!-- VISTA 3 (USUARIO): MIS DEMOS + EDITOR DE PASOS -->
-                <div id="view-mis-demos" style="display: none; justify-content: center; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+                <div id="view-mis-demos"
+                    style="display: none; justify-content: center; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
                     <div class="iot-card p-4 flex-grow-1" style="max-width: 820px; width: 100%;">
                         <h5 class="text-warning fw-bold mb-3">🎬 Mis Demos y Editor de Secuencias</h5>
                         <div id="misDemosContainer"></div>
@@ -305,11 +349,14 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div>
                         <h2 class="h4 text-light fw-bold mb-1">⚙️ Panel de Administración IoT</h2>
-                        <p class="small text-secondary mb-0">Gestión integral de modelos comerciales, inventario de unidades físicas, demos y auditoría.</p>
+                        <p class="small text-secondary mb-0">Gestión integral de modelos comerciales, inventario de
+                            unidades físicas, demos y auditoría.</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="button" id="btnNuevoModelo" class="btn btn-warning fw-bold text-dark">+ Nuevo Modelo</button>
-                        <button type="button" id="btnRegistrarUnidad" class="btn btn-success fw-bold">➕ Registrar Unidad</button>
+                        <button type="button" id="btnNuevoModelo" class="btn btn-warning fw-bold text-dark">+ Nuevo
+                            Modelo</button>
+                        <button type="button" id="btnRegistrarUnidad" class="btn btn-success fw-bold">➕ Registrar
+                            Unidad</button>
                     </div>
                 </div>
 
@@ -320,13 +367,16 @@
             <!-- 3 Pestañas exactas de Administración -->
             <ul class="nav nav-tabs admin-tabs border-0 mb-0" role="tablist">
                 <li class="nav-item">
-                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#adminTabInventario" type="button">🚜 Inventario de Unidades</button>
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#adminTabInventario"
+                        type="button">🚜 Inventario de Unidades</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#adminTabModelos" type="button">📦 Modelos Comerciales</button>
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#adminTabModelos" type="button">📦
+                        Modelos Comerciales</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#adminTabAuditoria" type="button">🛡️ Bitácora de Auditoría</button>
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#adminTabAuditoria" type="button">🛡️
+                        Bitácora de Auditoría</button>
                 </li>
             </ul>
 
@@ -336,7 +386,8 @@
                     <div class="iot-card">
                         <div class="iot-card-header d-flex justify-content-between align-items-center">
                             <span class="fw-bold text-info">📋 Unidades Físicas Registradas</span>
-                            <button type="button" id="btnRefreshInv" class="btn btn-sm btn-outline-secondary">🔄</button>
+                            <button type="button" id="btnRefreshInv"
+                                class="btn btn-sm btn-outline-secondary">🔄</button>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-hover table-iot align-middle">
@@ -361,7 +412,8 @@
                     <div class="iot-card">
                         <div class="iot-card-header d-flex justify-content-between align-items-center">
                             <span class="fw-bold text-warning">📦 Catálogo de Modelos Comerciales</span>
-                            <button type="button" id="btnRefreshMod" class="btn btn-sm btn-outline-secondary">🔄</button>
+                            <button type="button" id="btnRefreshMod"
+                                class="btn btn-sm btn-outline-secondary">🔄</button>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-hover table-iot align-middle">
@@ -385,7 +437,8 @@
                     <div class="iot-card">
                         <div class="iot-card-header d-flex justify-content-between align-items-center">
                             <span class="fw-bold text-success">🛡️ Registro de Auditoría y Seguridad</span>
-                            <button type="button" id="btnRefreshAud" class="btn btn-sm btn-outline-secondary">🔄</button>
+                            <button type="button" id="btnRefreshAud"
+                                class="btn btn-sm btn-outline-secondary">🔄</button>
                         </div>
                         <div class="table-responsive" style="max-height: 55vh;">
                             <table class="table table-sm table-hover table-iot align-middle">
@@ -407,7 +460,8 @@
         </section>
     </main>
 
-    <footer class="bottom-footer mt-auto">Ingeniería en Sistemas Computacionales | Desarrollado por Silva Barriga Erick Brachiel · 2026</footer>
+    <footer class="bottom-footer mt-auto">Ingeniería en Sistemas Computacionales | Desarrollado por Silva Barriga Erick
+        Brachiel · 2026</footer>
 
     <!-- ========================================== -->
     <!-- MODALES DE ADMINISTRACIÓN -->
@@ -423,10 +477,15 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="modeloIdInput">
-                    <div class="mb-2"><label class="form-label small">Nombre del modelo</label><input type="text" id="modeloNombreInput" class="form-control" required></div>
-                    <div class="mb-2"><label class="form-label small">Descripción</label><input type="text" id="modeloDescInput" class="form-control"></div>
-                    <div class="mb-2"><label class="form-label small">Especificaciones</label><input type="text" id="modeloSpecsInput" class="form-control" placeholder="Ej. ESP8266, 13 Canales, Optoacopladores"></div>
-                    <div class="mb-2"><label class="form-label small">Microcontrolador base</label><input type="text" id="modeloMcuInput" class="form-control" value="ESP8266"></div>
+                    <div class="mb-2"><label class="form-label small">Nombre del modelo</label><input type="text"
+                            id="modeloNombreInput" class="form-control" required></div>
+                    <div class="mb-2"><label class="form-label small">Descripción</label><input type="text"
+                            id="modeloDescInput" class="form-control"></div>
+                    <div class="mb-2"><label class="form-label small">Especificaciones</label><input type="text"
+                            id="modeloSpecsInput" class="form-control"
+                            placeholder="Ej. ESP8266, 13 Canales, Optoacopladores"></div>
+                    <div class="mb-2"><label class="form-label small">Microcontrolador base</label><input type="text"
+                            id="modeloMcuInput" class="form-control" value="ESP8266"></div>
                 </div>
                 <div class="modal-footer border-secondary">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -445,12 +504,17 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-2"><label class="form-label small">Nombre de la unidad</label><input type="text" id="newUnidadNombre" class="form-control" required></div>
-                    <div class="mb-2"><label class="form-label small">Modelo comercial</label><select id="newUnidadModelo" class="form-select" required></select></div>
-                    <div class="mb-2"><label class="form-label small">Número de serie único</label><input type="text" id="newUnidadSerie" class="form-control" placeholder="Ej. EXC-IOT-2026-007" required></div>
-                    <div class="mb-2"><label class="form-label small">Descripción</label><input type="text" id="newUnidadDesc" class="form-control"></div>
+                    <div class="mb-2"><label class="form-label small">Nombre de la unidad</label><input type="text"
+                            id="newUnidadNombre" class="form-control" required></div>
+                    <div class="mb-2"><label class="form-label small">Modelo comercial</label><select
+                            id="newUnidadModelo" class="form-select" required></select></div>
+                    <div class="mb-2"><label class="form-label small">Número de serie único</label><input type="text"
+                            id="newUnidadSerie" class="form-control" placeholder="Ej. EXC-IOT-2026-007" required></div>
+                    <div class="mb-2"><label class="form-label small">Descripción</label><input type="text"
+                            id="newUnidadDesc" class="form-control"></div>
                     <div class="row g-2 mb-2">
-                        <div class="col-6"><label class="form-label small">Microcontrolador</label><input type="text" id="newUnidadMcu" class="form-control" value="ESP8266"></div>
+                        <div class="col-6"><label class="form-label small">Microcontrolador</label><input type="text"
+                                id="newUnidadMcu" class="form-control" value="ESP8266"></div>
                         <div class="col-6">
                             <label class="form-label small">Estado comercial</label>
                             <select id="newUnidadEstado" class="form-select">
@@ -461,7 +525,8 @@
                             </select>
                         </div>
                     </div>
-                    <div class="mb-2"><label class="form-label small">Propietario inicial (opcional)</label><select id="newUnidadPropietario" class="form-select"></select></div>
+                    <div class="mb-2"><label class="form-label small">Propietario inicial (opcional)</label><select
+                            id="newUnidadPropietario" class="form-select"></select></div>
                 </div>
                 <div class="modal-footer border-secondary">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -482,7 +547,8 @@
                 <div class="modal-body">
                     <input type="hidden" id="ownerUnidadId">
                     <p class="small text-warning fw-bold" id="ownerUnidadLabel"></p>
-                    <div class="mb-3"><label class="form-label small">Nuevo propietario</label><select id="ownerSelectUsuario" class="form-select"></select></div>
+                    <div class="mb-3"><label class="form-label small">Nuevo propietario</label><select
+                            id="ownerSelectUsuario" class="form-select"></select></div>
                     <div class="mb-2">
                         <label class="form-label small">Estado comercial</label>
                         <select id="ownerSelectEstado" class="form-select">
@@ -537,9 +603,12 @@
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs mb-3" id="editUnitTabs" role="tablist">
-                        <li class="nav-item"><button class="nav-link active text-warning" data-bs-toggle="tab" data-bs-target="#tabEditGeneral" type="button">📋 Datos Generales</button></li>
-                        <li class="nav-item"><button class="nav-link text-warning" data-bs-toggle="tab" data-bs-target="#tabEditComandos" type="button">🎛️ Comandos</button></li>
-                        <li class="nav-item"><button class="nav-link text-warning" data-bs-toggle="tab" data-bs-target="#tabEditDemos" type="button">🎬 Demos y Pasos</button></li>
+                        <li class="nav-item"><button class="nav-link active text-warning" data-bs-toggle="tab"
+                                data-bs-target="#tabEditGeneral" type="button">📋 Datos Generales</button></li>
+                        <li class="nav-item"><button class="nav-link text-warning" data-bs-toggle="tab"
+                                data-bs-target="#tabEditComandos" type="button">🎛️ Comandos</button></li>
+                        <li class="nav-item"><button class="nav-link text-warning" data-bs-toggle="tab"
+                                data-bs-target="#tabEditDemos" type="button">🎬 Demos y Pasos</button></li>
                     </ul>
 
                     <div class="tab-content">
@@ -548,14 +617,20 @@
                             <form id="formEditarUnidad">
                                 <input type="hidden" id="editUnidadId">
                                 <div class="row g-2 mb-2">
-                                    <div class="col-md-6"><label class="form-label small">Nombre</label><input type="text" id="editUnidadNombre" class="form-control" required></div>
-                                    <div class="col-md-6"><label class="form-label small">Número de Serie</label><input type="text" id="editUnidadSerie" class="form-control" required></div>
+                                    <div class="col-md-6"><label class="form-label small">Nombre</label><input
+                                            type="text" id="editUnidadNombre" class="form-control" required></div>
+                                    <div class="col-md-6"><label class="form-label small">Número de Serie</label><input
+                                            type="text" id="editUnidadSerie" class="form-control" required></div>
                                 </div>
                                 <div class="row g-2 mb-2">
-                                    <div class="col-md-6"><label class="form-label small">Modelo Comercial</label><select id="editUnidadModelo" class="form-select"></select></div>
-                                    <div class="col-md-6"><label class="form-label small">Microcontrolador</label><input type="text" id="editUnidadMcu" class="form-control"></div>
+                                    <div class="col-md-6"><label class="form-label small">Modelo
+                                            Comercial</label><select id="editUnidadModelo" class="form-select"></select>
+                                    </div>
+                                    <div class="col-md-6"><label class="form-label small">Microcontrolador</label><input
+                                            type="text" id="editUnidadMcu" class="form-control"></div>
                                 </div>
-                                <div class="mb-2"><label class="form-label small">Descripción</label><input type="text" id="editUnidadDesc" class="form-control"></div>
+                                <div class="mb-2"><label class="form-label small">Descripción</label><input type="text"
+                                        id="editUnidadDesc" class="form-control"></div>
                                 <div class="row g-2 mb-3">
                                     <div class="col-md-6">
                                         <label class="form-label small">Estado Comercial</label>
@@ -566,14 +641,18 @@
                                             <option value="MANTENIMIENTO">MANTENIMIENTO</option>
                                         </select>
                                     </div>
-                                    <div class="col-md-6"><label class="form-label small">Propietario Asignado</label><select id="editUnidadPropietario" class="form-select"></select></div>
+                                    <div class="col-md-6"><label class="form-label small">Propietario
+                                            Asignado</label><select id="editUnidadPropietario"
+                                            class="form-select"></select></div>
                                 </div>
                                 <div class="form-check mb-3">
                                     <input class="form-check-input" type="checkbox" id="editUnidadActivo">
-                                    <label class="form-check-label small" for="editUnidadActivo">Unidad activa en el sistema</label>
+                                    <label class="form-check-label small" for="editUnidadActivo">Unidad activa en el
+                                        sistema</label>
                                 </div>
                                 <div class="d-grid">
-                                    <button type="submit" class="btn btn-warning fw-bold text-dark">💾 Guardar Datos Generales</button>
+                                    <button type="submit" class="btn btn-warning fw-bold text-dark">💾 Guardar Datos
+                                        Generales</button>
                                 </div>
                             </form>
                         </div>

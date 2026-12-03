@@ -430,6 +430,7 @@ function ejecutarLogoutLocal() {
     detenerCronometroInvitado();
     cerrarWebSocket();
     clearSession();
+    sessionStorage.removeItem('excavadora_shared_session');
     activeVehicleId = null;
     misVehiculos = [];
     document.getElementById('headerUserPill').style.display = 'none';
@@ -720,3 +721,25 @@ const scrollObserver = new MutationObserver(actualizarScrollVista);
     }
 });
 actualizarScrollVista();
+
+// Compartir sesión y vehículo activo con gestos.html
+const linkGestos = document.querySelector('a[href="gestos.html"]');
+if (linkGestos) {
+    linkGestos.addEventListener('click', () => {
+        const token = getToken();
+        const user = getUser();
+
+        if (token && user) {
+            sessionStorage.setItem(
+                'excavadora_shared_session',
+                JSON.stringify({
+                    token,
+                    user,
+                    vehicleId: activeVehicleId,
+                })
+            );
+        } else {
+            sessionStorage.removeItem('excavadora_shared_session');
+        }
+    });
+}
