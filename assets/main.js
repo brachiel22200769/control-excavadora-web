@@ -722,9 +722,9 @@ const scrollObserver = new MutationObserver(actualizarScrollVista);
 });
 actualizarScrollVista();
 
-// Compartir sesión y vehículo activo con gestos.html y giroscopio.html
+// Compartir sesión y vehículo activo con gestos.html, giroscopio.html y voz.html
 document
-    .querySelectorAll('a[href="gestos.html"], a[href="giroscopio.html"]')
+    .querySelectorAll('a[href="gestos.html"], a[href="giroscopio.html"], a[href="voz.html"]')
     .forEach((link) => {
         link.addEventListener('click', () => {
             const token = getToken();

@@ -1,0 +1,35 @@
+const NGROK_HOST = "mutual-spearhead-factoid.ngrok-free.dev";
+
+export const CONFIG = {
+  API_BASE_URL: `https://${NGROK_HOST}/api`,
+  WS_BASE_URL: `wss://${NGROK_HOST}`,
+  HTTP_TIMEOUT_MS: 12000,
+  AI_TIMEOUT_MS: 28000,
+  HEALTH_POLL_MS: 15000,
+  WS_MAX_RECONNECTS: 5,
+  WS_BASE_DELAY_MS: 1500,
+
+  ORIGIN_LABEL: "Voz_IA",
+  WAKE_WORD: "dora",
+  STOP_CODE: 13,
+
+  AUDIO_MAX_DURATION_MS: 8000,
+  AUDIO_MAX_BYTES: 2 * 1024 * 1024,
+  PROPOSAL_TTL_MS: 30000,
+
+  CATALOG: {
+    1: "GIRANDO IZQUIERDA",
+    2: "AVANZANDO",
+    3: "RETROCEDIENDO",
+    4: "GIRANDO DERECHA",
+    5: "SONIDO",
+    6: "ON/OFF",
+    7: "LUZ",
+    8: "MODO DEMO",
+    9: "BRAZO IZQUIERDA",
+    10: "GARRA ARRIBA",
+    11: "GARRA ABAJO",
+    12: "BRAZO DERECHA",
+    13: "DETENIDO",
+  },
+};
