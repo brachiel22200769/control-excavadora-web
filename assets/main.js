@@ -539,8 +539,8 @@ function animarInterfazFantasma(cmdId) {
     switch (cmdId) {
         case 2: joyLeft.style.transform = 'translate(0px, -50px)'; break;
         case 3: joyLeft.style.transform = 'translate(0px, 50px)'; break;
-        case 4: joyLeft.style.transform = 'translate(-50px, 0px)'; break;
-        case 1: joyLeft.style.transform = 'translate(50px, 0px)'; break;
+        case 1: joyLeft.style.transform = 'translate(-50px, 0px)'; break; // Izquierda
+        case 4: joyLeft.style.transform = 'translate(50px, 0px)'; break;  // Derecha
         case 10: joyRight.style.transform = 'translate(0px, -50px)'; break;
         case 11: joyRight.style.transform = 'translate(0px, 50px)'; break;
         case 9: joyRight.style.transform = 'translate(-50px, 0px)'; break;
@@ -659,7 +659,7 @@ function inicializarEventos() {
         if (activeVehicleId) cargarHistorialRDS(activeVehicleId);
     });
 
-    setupJoystick('joyLeft', { up: 2, down: 3, left: 4, right: 1 });
+    setupJoystick('joyLeft', { up: 2, down: 3, left: 1, right: 4 });
     setupJoystick('joyRight', { up: 10, down: 11, left: 9, right: 12 });
 }
 
