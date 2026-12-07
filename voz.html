@@ -1,43 +1,56 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Práctica 5.3 — Control por Voz con IA (Dora) | Excavadora IoT</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E🎙️%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E🎙️%3C/text%3E%3C/svg%3E" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <<link rel="stylesheet" href="./assets/voz/css/style.css" />
 </head>
+
 <body class="bg-dark text-light">
 
   <!-- Barra superior con indicadores independientes -->
-  <header class="navbar navbar-dark bg-black border-bottom border-secondary sticky-top px-3 py-2">
+  <header class="navbar navbar-dark bg-black border-bottom border-warning sticky-top px-3 py-2">
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-2">
-        <a href="./index.html" class="btn btn-outline-warning btn-sm fw-bold">
-          ⬅ Control
-        </a>
         <span class="fs-4" aria-hidden="true">🎙️</span>
         <div>
-          <h1 class="h6 mb-0 fw-bold text-warning">Control por Voz IA — "Dora"</h1>
+          <h1 class="h6 mb-0 fw-bold text-warning">EXCAVADORA IoT · CONTROL POR VOZ IA ("DORA")</h1>
           <small class="text-secondary">Práctica 5.3 · IA Multimodal para IoT (Sin hardware físico)</small>
         </div>
       </div>
 
-      <div class="d-flex flex-wrap align-items-center gap-2" role="status" aria-live="polite">
-        <span class="status-pill"><span id="ledApi" class="led led-off"></span>API: <strong id="txtApi">Verificando</strong></span>
-        <span class="status-pill"><span id="ledRds" class="led led-off"></span>RDS: <strong id="txtRds">Sin verificar</strong></span>
-        <span class="status-pill"><span id="ledWss" class="led led-off"></span>WSS: <strong id="txtWss">Desconectado</strong></span>
-        <span class="status-pill"><span id="ledIa" class="led led-warn"></span>IA: <strong id="txtIa">Gemini</strong></span>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2" role="status" aria-live="polite">
+          <span class="status-pill"><span id="ledApi" class="led led-off"></span>API: <strong
+              id="txtApi">Verificando</strong></span>
+          <span class="status-pill"><span id="ledRds" class="led led-off"></span>RDS: <strong id="txtRds">Sin
+              verificar</strong></span>
+          <span class="status-pill"><span id="ledWss" class="led led-off"></span>WSS: <strong
+              id="txtWss">Desconectado</strong></span>
+          <span class="status-pill"><span id="ledIa" class="led led-warn"></span>IA: <strong
+              id="txtIa">Gemini</strong></span>
+        </div>
+
+        <a href="./index.html" class="btn btn-outline-warning btn-sm fw-bold px-3 ms-1">
+          ← Volver al Control
+        </a>
       </div>
     </div>
   </header>
 
   <main class="container py-3">
     <!-- Aviso de privacidad y seguridad -->
-    <div class="alert alert-warning py-2 px-3 small d-flex flex-wrap align-items-center justify-content-between gap-2" role="note">
+    <div class="alert alert-warning py-2 px-3 small d-flex flex-wrap align-items-center justify-content-between gap-2"
+      role="note">
       <span>
-        <strong>🔒 Privacidad y seguridad:</strong> El audio grabado (máx. 8 s / 2 MB) se envía al proveedor de IA seleccionado solo cuando grabas y no se almacena en el servidor. La IA <strong>propone</strong>; ningún movimiento se ejecuta sin tu confirmación explícita (salvo en modo Asistente "Dora").
+        <strong>🔒 Privacidad y seguridad:</strong> El audio grabado (máx. 8 s / 2 MB) se envía al proveedor de IA
+        seleccionado solo cuando grabas y no se almacena en el servidor. La IA <strong>propone</strong>; ningún
+        movimiento se ejecuta sin tu confirmación explícita (salvo en modo Asistente "Dora").
       </span>
       <span class="badge text-bg-dark">Palabra clave: "Dora"</span>
     </div>
@@ -55,14 +68,19 @@
             <form id="formLogin" class="row g-2">
               <div class="col-6">
                 <label for="inputUser" class="form-label small mb-1">Usuario</label>
-                <input id="inputUser" type="text" class="form-control form-control-sm bg-dark text-light border-secondary" autocomplete="username" required />
+                <input id="inputUser" type="text"
+                  class="form-control form-control-sm bg-dark text-light border-secondary" autocomplete="username"
+                  required />
               </div>
               <div class="col-6">
                 <label for="inputPass" class="form-label small mb-1">Contraseña</label>
-                <input id="inputPass" type="password" class="form-control form-control-sm bg-dark text-light border-secondary" autocomplete="current-password" required />
+                <input id="inputPass" type="password"
+                  class="form-control form-control-sm bg-dark text-light border-secondary"
+                  autocomplete="current-password" required />
               </div>
               <div class="col-12 d-flex gap-2 mt-2">
-                <button type="submit" id="btnLogin" class="btn btn-warning btn-sm fw-bold flex-fill">Iniciar sesión</button>
+                <button type="submit" id="btnLogin" class="btn btn-warning btn-sm fw-bold flex-fill">Iniciar
+                  sesión</button>
                 <button type="button" id="btnGuest" class="btn btn-outline-info btn-sm flex-fill">Modo Invitado</button>
                 <button type="button" id="btnLogout" class="btn btn-outline-danger btn-sm d-none">Salir</button>
               </div>
@@ -70,7 +88,8 @@
 
             <div class="mt-3">
               <label for="selectVehicle" class="form-label small mb-1">Vehículo activo</label>
-              <select id="selectVehicle" class="form-select form-select-sm bg-dark text-light border-secondary" disabled>
+              <select id="selectVehicle" class="form-select form-select-sm bg-dark text-light border-secondary"
+                disabled>
                 <option value="">Inicia sesión para cargar unidades...</option>
               </select>
             </div>
@@ -97,7 +116,8 @@
                   <input class="form-check-input" type="checkbox" id="chkRealMode" />
                   <label class="form-check-label small" for="chkRealMode">Envío real (REST+WSS)</label>
                 </div>
-                <small id="txtModeHint" class="text-info d-block" style="font-size: 0.72rem;">Modo local (simulación)</small>
+                <small id="txtModeHint" class="text-info d-block" style="font-size: 0.72rem;">Modo local
+                  (simulación)</small>
               </div>
             </div>
 
@@ -122,7 +142,8 @@
               </button>
             </div>
             <p class="small text-secondary mt-2 mb-0">
-              Ejemplo: <em>"Dora, avanza dos segundos"</em> · Atajos: <kbd>R</kbd> grabar/detener, <kbd>Enter</kbd> confirmar, <kbd>Esc</kbd> cancelar, <kbd>Espacio</kbd> STOP 13.
+              Ejemplo: <em>"Dora, avanza dos segundos"</em> · Atajos: <kbd>R</kbd> grabar/detener, <kbd>Enter</kbd>
+              confirmar, <kbd>Esc</kbd> cancelar, <kbd>Espacio</kbd> STOP 13.
             </p>
           </div>
         </div>
@@ -139,7 +160,8 @@
           <div class="card-body">
             <div class="mb-2">
               <span class="small text-secondary d-block">Transcripción detectada:</span>
-              <p id="txtTranscription" class="mb-0 fs-6 fw-semibold text-white bg-black rounded p-2 border border-secondary">—</p>
+              <p id="txtTranscription"
+                class="mb-0 fs-6 fw-semibold text-white bg-black rounded p-2 border border-secondary">—</p>
             </div>
 
             <div class="row g-2 my-2">
@@ -203,7 +225,8 @@
       </div>
       <div class="card-body">
         <p class="small text-secondary mb-2">
-          Escucha de forma continua. Al decir <strong>"Dora ..."</strong>, interpreta y <strong>ejecuta sin confirmación manual</strong> (respeta Modo Local / Envío Real).
+          Escucha de forma continua. Al decir <strong>"Dora ..."</strong>, interpreta y <strong>ejecuta sin confirmación
+            manual</strong> (respeta Modo Local / Envío Real).
         </p>
 
         <div class="mb-2">
@@ -227,9 +250,11 @@
   </main>
 
   <footer class="text-center text-secondary small py-3 border-top border-secondary mt-3">
-    Práctica 5.3 — IA Multimodal para IoT · Desarrollado por <strong>Erick Brachiel Silva Barriga</strong> · ISC, Instituto Tecnológico de Pachuca (2026)
+    Práctica 5.3 — IA Multimodal para IoT · Desarrollado por <strong>Erick Brachiel Silva Barriga</strong> · ISC,
+    Instituto Tecnológico de Pachuca (2026)
   </footer>
 
   <script type="module" src="./assets/voz/js/app.js"></script>
 </body>
+
 </html>
