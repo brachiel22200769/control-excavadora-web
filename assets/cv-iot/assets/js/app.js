@@ -6,7 +6,9 @@ import { CommandController } from "./command-controller.js";
 import { ApiClient } from "./api-client.js";
 import { WsClient } from "./ws-client.js";
 import { UIManager } from "./ui.js";
+import { initExcavator3DWidget } from "../../../excavator-3d-widget.js";
 
+const visor3D = initExcavator3DWidget();
 const ui = new UIManager();
 const api = new ApiClient();
 const camera = new CameraManager(ui.el.videoInput, {
@@ -81,6 +83,7 @@ const controller = new CommandController({
 const ws = new WsClient({
   onStatusChange: (status, label) => {
     state.wsOk = status === "OPEN";
+    visor3D.setConnected(status === "OPEN" ? "on" : status === "ERROR" ? "err" : "off");
     ui.setWsStatus(status, label);
     ui.log(`WSS -> ${status}: ${label}`, status === "OPEN" ? "ok" : status === "ERROR" ? "err" : "warn");
 
@@ -91,6 +94,9 @@ const ws = new WsClient({
   },
   onEvent: (payload) => {
     ui.setWsEvent(payload);
+    if (payload.status !== undefined) {
+      visor3D.setCommand(payload.status, payload.comando_nombre);
+    }
     ui.log(`WSS EVENTO -> ${payload.type || "MSG"} | status=${payload.status ?? "-"} (${payload.comando_nombre || ""})`, "ws");
   },
   onRevoked: (motivo) => {

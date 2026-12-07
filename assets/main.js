@@ -23,6 +23,9 @@ import {
 } from './api.js';
 import { iniciarPanelAdmin } from './admin.js';
 import { montarGestorDemos, escapeHtml } from './demoEditor.js';
+import { initExcavator3DWidget } from './excavator-3d-widget.js';
+
+const visor3D = initExcavator3DWidget();
 
 // ==========================================
 // ESTADO GLOBAL DE LA APP
@@ -99,6 +102,7 @@ function cerrarWebSocket() {
         ws = null;
     }
     wsDot.className = 'dot sim';
+    visor3D.setConnected('off');
 }
 
 function conectarWebSocketVehiculo(idVehiculo) {
@@ -111,6 +115,7 @@ function conectarWebSocketVehiculo(idVehiculo) {
         ws = new WebSocket(url);
         ws.onopen = () => {
             wsDot.className = 'dot on';
+            visor3D.setConnected('on');
         };
         ws.onmessage = (event) => {
             try {
@@ -138,6 +143,7 @@ function conectarWebSocketVehiculo(idVehiculo) {
                     animarInterfazFantasma(cmdCode);
                     const nombre = data.comando_nombre || nombresAcciones[cmdCode] || `COMANDO ${cmdCode}`;
                     actualizarUltimoMovimiento(nombre);
+                    visor3D.setCommand(cmdCode, nombre);
 
                     if (data.type === 'DEMO_PASO' || data.type === 'DEMO_PAUSA') {
                         setTelemetryState(`DEMO en curso: ${nombre}`, 'text-info');
@@ -155,15 +161,18 @@ function conectarWebSocketVehiculo(idVehiculo) {
         };
         ws.onclose = () => {
             wsDot.className = 'dot err';
+            visor3D.setConnected('err');
             if (getToken() && activeVehicleId === idVehiculo) {
                 wsReconnectTimer = setTimeout(() => conectarWebSocketVehiculo(idVehiculo), 3500);
             }
         };
         ws.onerror = () => {
             wsDot.className = 'dot err';
+            visor3D.setConnected('err');
         };
     } catch {
         wsDot.className = 'dot err';
+        visor3D.setConnected('err');
     }
 }
 
@@ -261,7 +270,6 @@ async function seleccionarVehiculo(idVehiculo) {
         infoEl.textContent = `${v.nombre} (${v.numero_serie || 'ID ' + v.id_vehiculo})`;
     }
 
-    // Cargar comandos permitidos, estado inicial, demos e historial real de RDS
     const [resCmds, resEstado] = await Promise.all([
         obtenerComandosVehiculo(activeVehicleId),
         obtenerEstadoVehiculo(activeVehicleId),
@@ -283,7 +291,6 @@ async function seleccionarVehiculo(idVehiculo) {
         }
     }
 
-    // Si es USUARIO (no invitado), montar el editor de Mis Demos para esta unidad
     const user = getUser();
     if (user?.rol === 'USUARIO') {
         montarGestorDemos(
@@ -372,7 +379,6 @@ async function cargarInterfazSegunRol(user) {
     }
     if (logoutBtn) logoutBtn.style.display = 'inline-block';
 
-    // ROL ADMIN: entra ÚNICAMENTE a la vista de Administración
     if (user.rol === 'ADMIN') {
         cerrarWebSocket();
         detenerCronometroInvitado();
@@ -381,11 +387,9 @@ async function cargarInterfazSegunRol(user) {
         return;
     }
 
-    // ROL USUARIO o INVITADO: entra directo a Control
     mostrarSoloSeccion('view-user-app');
     const esInvitado = user.rol === 'INVITADO';
 
-    // Configurar pestañas según rol
     document.getElementById('tab-mis-demos').style.display = esInvitado ? 'none' : 'inline-block';
     document.getElementById('tab-catalogo-inv').style.display = esInvitado ? 'inline-block' : 'none';
     document.getElementById('guestBanner').style.display = esInvitado ? 'flex' : 'none';
@@ -400,7 +404,6 @@ async function cargarInterfazSegunRol(user) {
         detenerCronometroInvitado();
     }
 
-    // Cargar vehículos asignados al usuario o unidad de exhibición del invitado
     const resV = await obtenerMisVehiculos();
     misVehiculos = resV.ok ? resV.data || [] : [];
 
@@ -559,7 +562,6 @@ function animarInterfazFantasma(cmdId) {
 // 7. INICIALIZACIÓN Y EVENTOS
 // ==========================================
 function inicializarEventos() {
-    // Login
     document.getElementById('formLogin')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('authError');
@@ -577,7 +579,6 @@ function inicializarEventos() {
         await cargarInterfazSegunRol(res.data.usuario);
     });
 
-    // Registro (exclusivo clientes USUARIO)
     document.getElementById('formRegister')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('registerError');
@@ -601,7 +602,6 @@ function inicializarEventos() {
         document.getElementById('formRegister').reset();
     });
 
-    // Botón Modo Invitado (5 min)
     document.getElementById('btnModoInvitado')?.addEventListener('click', async () => {
         const errBox = document.getElementById('authError');
         errBox.style.display = 'none';
@@ -615,7 +615,6 @@ function inicializarEventos() {
         await cargarInterfazSegunRol(res.data.usuario);
     });
 
-    // Logout general y finalizar invitado
     const hacerLogout = async () => {
         await logoutRest();
         ejecutarLogoutLocal();
@@ -623,18 +622,15 @@ function inicializarEventos() {
     document.getElementById('btnLogout')?.addEventListener('click', hacerLogout);
     document.getElementById('btnEndGuest')?.addEventListener('click', hacerLogout);
 
-    // Selector de vehículo (si el comprador tiene más de 1)
     document.getElementById('userVehicleSelect')?.addEventListener('change', (e) => {
         seleccionarVehiculo(Number(e.target.value));
     });
 
-    // Pestañas Usuario
     document.getElementById('tab-control')?.addEventListener('click', () => cambiarPestanaUsuario('control'));
     document.getElementById('tab-historial')?.addEventListener('click', () => cambiarPestanaUsuario('historial'));
     document.getElementById('tab-mis-demos')?.addEventListener('click', () => cambiarPestanaUsuario('misDemos'));
     document.getElementById('tab-catalogo-inv')?.addEventListener('click', () => cambiarPestanaUsuario('catalogo'));
 
-    // Botones centrales del control
     document.getElementById('btn-7')?.addEventListener('click', function () {
         enviarComando(7);
         this.classList.toggle('active-toggle');
@@ -646,7 +642,6 @@ function inicializarEventos() {
     document.getElementById('btn-8')?.addEventListener('click', () => enviarComando(8));
     document.getElementById('btn-stop')?.addEventListener('click', () => enviarComando(13));
 
-    // Ejecutar / Cancelar DEMO
     document.getElementById('btn-run-demo')?.addEventListener('click', async () => {
         const idDemo = Number(document.getElementById('demoSelect').value);
         if (!idDemo) return alert('Selecciona una demo de la lista primero.');
@@ -664,7 +659,6 @@ function inicializarEventos() {
         if (activeVehicleId) cargarHistorialRDS(activeVehicleId);
     });
 
-    // Joysticks (mismo mapeo que ya validaste con tu ESP8266)
     setupJoystick('joyLeft', { up: 2, down: 3, left: 4, right: 1 });
     setupJoystick('joyRight', { up: 10, down: 11, left: 9, right: 12 });
 }
@@ -688,15 +682,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     cargarCatalogoEn('publicCatalogoGrid');
 });
 
-
-// Toggle visual fijo en amarillo para LUCES, SONIDO y AUX
 document.querySelectorAll('.center-panel .btn-center').forEach((btn) => {
     btn.addEventListener('click', () => {
         btn.classList.toggle('btn-toggle-on');
     });
 });
 
-// Bloquea el scroll solo cuando la pestaña de Control está visible
 function actualizarScrollVista() {
     const appUsuario = document.getElementById('view-user-app');
     const tabControl = document.getElementById('userControlContent');

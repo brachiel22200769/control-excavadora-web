@@ -6,7 +6,9 @@ import { AudioManager } from "./audio-manager.js";
 import { CommandController } from "./command-controller.js";
 import { UI } from "./ui.js";
 import { AssistantManager } from "./assistant-manager.js";
+import { initExcavator3DWidget } from '../../excavator-3d-widget.js';
 
+const visor3D = initExcavator3DWidget();
 const ui = new UI();
 const api = new ApiClient();
 const aiClient = new AiClient(api);
@@ -32,12 +34,14 @@ const controller = new CommandController({
 const wsClient = new WsClient({
   onStatus: (status) => {
     ui.setWssStatus(status);
+    visor3D.setConnected(status === 'connected' ? 'on' : 'err');
     if (status === "disconnected" && controller.realMode) {
       controller.disarm("WSS desconectado. Envío real desarmado; no se reenviarán comandos.");
     }
   },
   onMessage: (msg) => {
     const label = msg.comando_nombre || CONFIG.CATALOG[msg.status] || `status=${msg.status}`;
+    visor3D.setCommand(msg.status, label);
     ui.log(
       `[EVENTO WSS] vehiculo=${msg.vehiculo ?? state.vehicleId} · status=${msg.status} (${label}) · tipo=${msg.type || "EVENTO"}`,
       "wss"
